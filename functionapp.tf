@@ -12,4 +12,8 @@ resource "azurerm_linux_function_app" "serverless1" {
       python_version = "3.12"  
     }
   }
+
+  lifecycle {
+    ignore_changes = [app_settings]
+  }
 }

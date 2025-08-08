@@ -19,3 +19,13 @@ resource "azurerm_storage_account" "saccount2" {
 }
 
 
+resource "azurerm_storage_container" "c1" {
+    name = "reportes"
+    container_access_type = "private"
+    storage_account_id = azurerm_storage_account.sa.id
+}
+
+resource "azurerm_storage_queue" "q1" {
+    name = "requests"
+    storage_account_name = azurerm_storage_account.sa.name
+}

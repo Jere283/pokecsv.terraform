@@ -8,12 +8,9 @@ resource "azurerm_linux_function_app" "serverless1" {
   service_plan_id            = azurerm_service_plan.sp.id
 
   site_config {
+    always_on = true
     application_stack {
-      python_version = "3.12"  
+      python_version = "3.11"  
     }
-  }
-
-  lifecycle {
-    ignore_changes = [app_settings]
   }
 }

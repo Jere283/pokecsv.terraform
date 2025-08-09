@@ -50,4 +50,8 @@ resource "azurerm_linux_web_app" "api" {
     }
 
     tags = var.tags
+
+    lifecycle {
+    ignore_changes = all
+  }
 }
